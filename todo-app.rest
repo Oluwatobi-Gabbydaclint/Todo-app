@@ -1,0 +1,55 @@
+###
+
+GET http://localhost:5000/
+
+
+//Register a user
+###
+POST http://localhost:5000/auth/register
+Content-Type: application/json
+
+{
+    "username":"test1",
+    "password":"test1"
+}
+
+//To login a user
+###
+POST http://localhost:5000/auth/login
+Content-Type: application/json
+
+{
+    "username":"test1",
+    "password":"test1"
+}
+
+###Get all the todos for a logged in user
+GET http://localhost:5000/todos
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzk2MDI1MTIyLCJleHAiOjE3OTYwNzkxMjJ9.YKWVAyNkOOXo0bNrsUDILPk7aSkbdm27kVeQCXy3jG4
+
+
+###Create a todo for a user
+POST http://localhost:5000/todos
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzk2MDI1MTIyLCJleHAiOjE3OTYwNzkxMjJ9.YKWVAyNkOOXo0bNrsUDILPk7aSkbdm27kVeQCXy3jG4
+Content-Type: application/json
+
+{
+    "task":"A Second new tasks"
+}
+
+///There is a bug with the create todo for a user -> #Solved.
+
+### Update a TODO. PUT /todos/:id
+PUT http://localhost:5000/todos/2
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzk2MDI1MTIyLCJleHAiOjE3OTYwNzkxMjJ9.YKWVAyNkOOXo0bNrsUDILPk7aSkbdm27kVeQCXy3jG4
+Content-Type: application/json
+
+{
+    "completed":1
+}
+
+### DELETE todos
+DELETE http://localhost:5000/todos/3
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzk2MDI1MTIyLCJleHAiOjE3OTYwNzkxMjJ9.YKWVAyNkOOXo0bNrsUDILPk7aSkbdm27kVeQCXy3jG4
+Content-Type: application/json
+
